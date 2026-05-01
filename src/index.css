@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #06080f;
+  --bg-mid: #0d1220;
+  --bg-elev: #161c2e;
+  --line: rgba(255,255,255,0.06);
+  --line-strong: rgba(255,255,255,0.12);
+  --fire: #f97316;
+  --danger: #ef4444;
+  --safe: #14b8a6;
+  --warn: #f59e0b;
+  --info: #38bdf8;
+  --text: #e5e7eb;
+  --text-mute: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(180deg, #04060c 0%, #0a0e18 100%);
+  color: var(--text);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* ===== 通用工具类 ===== */
+
+/* 毛玻璃面板 */
+.glass {
+  background: rgba(13, 18, 32, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--line);
+}
+.glass-warm {
+  background: rgba(40, 18, 8, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(249, 115, 22, 0.15);
+}
+.glass-cool {
+  background: rgba(8, 30, 30, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+}
+
+/* 标签 chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip-correct { background: rgba(20, 184, 166, 0.12); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.3); }
+.chip-good    { background: rgba(56, 189, 248, 0.10); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+.chip-wrong   { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.chip-cond    { background: rgba(245, 158, 11, 0.10); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+/* 时间警示条 */
+.time-warn-bar {
+  background: linear-gradient(90deg, transparent, rgba(239,68,68,0.15), transparent);
+  background-size: 200% 100%;
+  animation: timePulse 2s linear infinite;
+}
+
+/* 烟雾光晕 */
+.smoke-blob {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.10), transparent 70%);
+  filter: blur(40px);
+  animation: drift 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.smoke-blob-warm {
+  background: radial-gradient(circle, rgba(220,38,38,0.08), transparent 70%);
+  animation-delay: -3s;
+  animation-duration: 11s;
+}
+.smoke-blob-cool {
+  background: radial-gradient(circle, rgba(20,184,166,0.08), transparent 70%);
+  animation-delay: -2s;
+  animation-duration: 10s;
+}
+
+/* 选项卡 hover */
+.choice-card {
+  transition: all 200ms cubic-bezier(0.2, 0, 0.1, 1);
+  cursor: pointer;
+}
+.choice-card:hover:not(:disabled) {
+  transform: translateX(4px);
+  border-color: rgba(255,255,255,0.18) !important;
+}
+.choice-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 打字机光标 */
+.typing-cursor::after {
+  content: '▋';
+  margin-left: 2px;
+  animation: blink 0.8s steps(1) infinite;
+  color: var(--fire);
+}
+
+/* 章节标记 */
+.chapter-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(249, 115, 22, 0.8);
+}
+
+/* 数值条递进色 */
+.bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease, background 0.5s ease;
+}

@@ -1,0 +1,16 @@
+# 依赖与构建
+node_modules/
+dist/
+
+# 环境与本机密钥
+.env
+.env.*
+*.local
+
+# 本地工具目录
+.claude/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db

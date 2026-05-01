@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S01 分支图 · 与 s01-midnight.ts 同步</title>
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #0f1115; color: #e4e4e7; }
+    #bar {
+      padding: 10px 14px; background: #18181b; border-bottom: 1px solid #27272a;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px;
+    }
+    #bar code { background: #27272a; padding: 2px 6px; border-radius: 4px; }
+    #bar a { color: #38bdf8; }
+    #net { width: 100%; height: calc(100vh - 52px); background: #09090b; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #422006; color: #fdba74; }
+  </style>
+</head>
+<body>
+  <div id="bar">
+    <span class="badge">拖拽平移 · 滚轮缩放 · 点边看条件</span>
+    <span>数据：<code>s01_branch_runtime.json</code>（与 <code>src/data/scenes/s01-midnight.ts</code> 一致）</span>
+    <span>若直接双击本机文件打开，请改用本地服务器（见下方）。</span>
+  </div>
+  <div id="net"></div>
+  <script>
+    (async function () {
+      let data = null;
+      try {
+        const r = await fetch('./s01_branch_runtime.json', { cache: 'no-store' });
+        if (r.ok) data = await r.json();
+      } catch (_) {}
+
+      if (!data || !data.nodes || !data.edges) {
+        document.getElementById('bar').innerHTML =
+          '<strong style="color:#f87171">需要 HTTP 方式打开</strong>：在目录 <code>Escape From The Fire</code> 下执行 ' +
+          '<code>npx --yes serve . -p 4173</code>，浏览器打开 ' +
+          '<a href="http://localhost:4173/s01_branch_viewer.html">http://localhost:4173/s01_branch_viewer.html</a>。' +
+          ' <span class="badge">也可将 JSON 粘进脚本：见仓库内说明</span>';
+        return;
+      }
+
+      const zh = {};
+      for (const n of data.nodes || []) zh[n.id] = n.zh || '';
+
+      const visNodes = (data.nodes || []).map((n) => ({
+        id: n.id,
+        label: n.zh ? n.zh + '\n' + n.id.replace('s01_', '') : n.id,
+        color: n.id.includes('death') || n.id.includes('elevator_death') ? '#450a0a'
+          : n.id.includes('ending') ? '#14532d' : '#1e293b',
+        font: { color: '#f4f4f5', size: 13, multi: true, align: 'center' },
+        margin: 10,
+      }));
+
+      const edgeKey = {};
+      const visEdges = [];
+      for (const e of data.edges || []) {
+        if (e.meta || e.to === '##REPLAY##') continue;
+        const lab = [];
+        if (e.condition) lab.push('条件: ' + e.condition);
+        if (e.choiceId) lab.push(e.choiceId);
+        const title = lab.join('\n');
+        const k = e.from + '→' + e.to + '→' + (e.choiceId || '');
+        if (edgeKey[k]) continue;
+        edgeKey[k] = 1;
+        visEdges.push({
+          from: e.from,
+          to: e.to,
+          title,
+          label: e.condition ? '◇' : '',
+          arrows: 'to',
+          color: { color: e.condition ? '#a78bfa' : '#64748b' },
+          dashes: Boolean(e.condition),
+          font: { align: 'horizontal', strokeWidth: 0, size: 12, color: '#c4b5fd' },
+        });
+      }
+
+      const container = document.getElementById('net');
+      new vis.Network(
+        container,
+        { nodes: visNodes, edges: visEdges },
+        {
+          physics: {
+            enabled: true,
+            barnesHut: { gravitationalConstant: -4500, centralGravity: 0.25, springLength: 180 },
+            stabilization: { iterations: 280 },
+          },
+          interaction: { hover: true, tooltipDelay: 80, navigationButtons: true },
+          layout: { randomSeed: 42 },
+        }
+      );
+    })();
+  </script>
+</body>
+</html>

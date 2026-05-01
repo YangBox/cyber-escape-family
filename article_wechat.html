@@ -1,0 +1,312 @@
+<!--
+  公众号文章：《五一没出门，我烧了 1.2 亿 token 做了个小游戏》
+  适配：135 编辑器 / 微信公众号后台
+  使用方法：直接复制 <body> 内全部内容，粘贴到 135 编辑器或公众号编辑器
+  全部内联样式，微信不会过滤
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>五一没出门，我烧了 1.2 亿 token 做了个小游戏</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;">
+
+<section style="max-width:677px;margin:0 auto;padding:20px 18px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#2c3e50;font-size:15px;line-height:1.85;letter-spacing:0.5px;">
+
+  <!-- ============ 顶部标题区 ============ -->
+  <section style="margin:0 0 30px 0;padding:32px 24px;background:#2c3e50;color:#ffffff;text-align:center;border-radius:4px;">
+    <p style="margin:0 0 14px 0;font-size:11px;letter-spacing:3px;color:#c0392b;font-weight:bold;">CYBER FIRE · 2026 五一手记</p>
+    <h1 style="margin:0 0 16px 0;font-size:24px;line-height:1.5;font-weight:bold;color:#ffffff;">五一没出门<br>我烧了 1.2 亿 token<br>做了个小游戏</h1>
+    <p style="margin:0;font-size:14px;color:#cccccc;font-style:italic;letter-spacing:1px;">—— 只想让你分清"逃"和"躲"</p>
+  </section>
+
+  <!-- ============ 引子 ============ -->
+  <section style="margin:0 0 28px 0;">
+    <p style="margin:0 0 16px 0;font-size:17px;font-weight:bold;color:#2c3e50;line-height:1.7;">朋友圈在晒五一，我在改一行代码。</p>
+    <p style="margin:0 0 16px 0;">这个五一我值班。</p>
+    <p style="margin:0 0 16px 0;">借这个空档跟大家聊一件憋了几个月的事——过去这段时间，我用 Claude Code 烧掉了大约 <span style="color:#c0392b;font-weight:bold;">1.2 亿 token</span>，写了一个网页小游戏，叫《逃掉了吗》（<em>Escape From The Fire</em>）。</p>
+    <p style="margin:0;">游戏长什么样、怎么玩，我后面会讲。但我得先跟你说一件比游戏本身更重要的事——也是我做这个游戏最初的动机。</p>
+  </section>
+
+  <!-- ============ 第一节 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">01</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">先问一个看似很蠢的问题</h2>
+    </section>
+
+    <p style="margin:0 0 16px 0;font-size:16px;font-weight:bold;color:#2c3e50;">着火了，你是跑，还是不跑？</p>
+    <p style="margin:0 0 16px 0;">绝大多数人的第一反应是：</p>
+
+    <section style="margin:0 0 20px 0;padding:14px 18px;background:#f5f5f5;border-left:3px solid #999999;color:#555555;font-style:italic;">
+      "废话，当然往外跑啊。"
+    </section>
+
+    <p style="margin:0 0 16px 0;">我告诉你，这是中国人在火场里<span style="color:#c0392b;font-weight:bold;">最常犯的致命错误</span>，没有之一。</p>
+
+    <section style="margin:0 0 16px 0;padding:18px 20px;background:#fdf2ef;border:1px solid #f5c6c0;border-radius:4px;">
+      <p style="margin:0 0 8px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:1px;">— 应急管理部消防救援局 数据 —</p>
+      <p style="margin:0;font-size:15px;color:#2c3e50;line-height:1.7;">火灾死亡里，<span style="font-weight:bold;color:#c0392b;font-size:17px;">七成以上死于一氧化碳和浓烟</span>，不是烧死的。</p>
+    </section>
+
+    <p style="margin:0;">换句话说，他们大多数人都是<span style="font-weight:bold;">在"往外跑"的路上死掉的</span>。</p>
+  </section>
+
+  <!-- ============ 第二节 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">02</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">"逃生"和"避险"，是两件完全不同的事</h2>
+    </section>
+
+    <p style="margin:0 0 16px 0;">游戏里有一个最关键的判断点。我把它设计成开门那一瞬间——</p>
+
+    <section style="margin:0 0 20px 0;padding:18px 20px;background:#2c3e50;color:#ffffff;border-radius:4px;text-align:center;">
+      <p style="margin:0;font-size:16px;font-weight:bold;color:#ffffff;line-height:1.6;">你打开入户门，<br>看到的是什么？</p>
+    </section>
+
+    <section style="margin:0 0 16px 0;padding:16px 18px;background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:2px;">
+      <p style="margin:0 0 6px 0;font-size:13px;color:#2e7d32;font-weight:bold;letter-spacing:1px;">▸ 楼道清亮，烟在膝盖以下</p>
+      <p style="margin:0;font-size:14px;color:#2c3e50;">弯腰，湿毛巾捂口鼻，走楼梯。这叫 <span style="font-weight:bold;color:#2e7d32;">逃生</span>。</p>
+    </section>
+
+    <section style="margin:0 0 20px 0;padding:16px 18px;background:#fdf2ef;border-left:4px solid #c0392b;border-radius:2px;">
+      <p style="margin:0 0 6px 0;font-size:13px;color:#c0392b;font-weight:bold;letter-spacing:1px;">▸ 楼道封顶浓烟，能见度不足一米</p>
+      <p style="margin:0;font-size:14px;color:#2c3e50;">关门，堵门缝，打 119，去阳台呼救。这叫 <span style="font-weight:bold;color:#c0392b;">避险</span>。</p>
+    </section>
+
+    <p style="margin:0 0 16px 0;">很多人的认知里只有第一种。所以即使开门看到一片白茫茫，他们的反应仍然是"往外冲"——<span style="font-weight:bold;">因为脑子里没有"避险"这个选项</span>。</p>
+
+    <p style="margin:0 0 16px 0;">游戏里我专门设计了一条死亡支线：玩家拿着湿毛巾，凭着"屏一口气就过去了"的侥幸，硬冲下了 5 楼那个浓烟漫到天花板的楼梯间。</p>
+
+    <p style="margin:0 0 16px 0;font-size:18px;font-weight:bold;color:#c0392b;text-align:center;letter-spacing:2px;">下到 3 楼，倒下。</p>
+
+    <p style="margin:0;color:#666666;font-style:italic;">这一段我反复打磨过——因为现实里，绝大多数人真的会做出这个选择。</p>
+  </section>
+
+  <!-- ============ 第三节 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">03</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">为什么"关门避险"反而是更聪明的活法</h2>
+    </section>
+
+    <p style="margin:0 0 16px 0;">很多人把"关门避险"理解成"等死"。<span style="font-weight:bold;">不是。</span></p>
+
+    <p style="margin:0 0 16px 0;">合格的防火门 + 堵紧的门缝，能给你争取 <span style="background:#fff3cd;padding:1px 6px;font-weight:bold;color:#2c3e50;">30 分钟以上</span> 的时间。</p>
+
+    <p style="margin:0 0 20px 0;">而你拨通 119、说清楚"我家在 7 楼朝南、3 大 1 小、人都清醒、暂时安全"之后，消防员到场和锁定你位置的速度，比你以为的要快得多。</p>
+
+    <section style="margin:0 0 24px 0;padding:20px 22px;background:#2c3e50;border-radius:4px;text-align:center;">
+      <p style="margin:0;font-size:17px;font-weight:bold;color:#ffffff;line-height:1.6;letter-spacing:1px;">这扇门给你争取的时间<br><span style="color:#f39c12;">比你的腿要长。</span></p>
+    </section>
+
+    <p style="margin:0 0 16px 0;">避险不是认命，是<span style="font-weight:bold;">用最低消耗换最高存活率</span>的标准操作：</p>
+
+    <!-- 步骤列表 -->
+    <section style="margin:0 0 20px 0;">
+      <section style="margin:0 0 12px 0;padding:14px 16px;background:#f9f9f9;border-radius:3px;">
+        <p style="margin:0;"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#c0392b;color:#ffffff;border-radius:50%;font-size:12px;font-weight:bold;margin-right:10px;">1</span>关上入户门 <span style="color:#888;font-size:13px;">（防火门是设计来撑火的，物尽其用）</span></p>
+      </section>
+      <section style="margin:0 0 12px 0;padding:14px 16px;background:#f9f9f9;border-radius:3px;">
+        <p style="margin:0;"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#c0392b;color:#ffffff;border-radius:50%;font-size:12px;font-weight:bold;margin-right:10px;">2</span>用湿毛巾、湿衣物把门缝堵死 <span style="color:#888;font-size:13px;">（浓烟主要从门缝渗）</span></p>
+      </section>
+      <section style="margin:0 0 12px 0;padding:14px 16px;background:#f9f9f9;border-radius:3px;">
+        <p style="margin:0 0 6px 0;"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#c0392b;color:#ffffff;border-radius:50%;font-size:12px;font-weight:bold;margin-right:10px;">3</span>打 119，标准 5 要素：</p>
+        <p style="margin:0 0 0 32px;color:#444;font-size:14px;">地址 + 楼层 + 起火物 + 被困人数 + 现场状况</p>
+      </section>
+      <section style="margin:0 0 12px 0;padding:14px 16px;background:#f9f9f9;border-radius:3px;">
+        <p style="margin:0;"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#c0392b;color:#ffffff;border-radius:50%;font-size:12px;font-weight:bold;margin-right:10px;">4</span>去 <span style="font-weight:bold;">朝马路、有窗的房间</span> 等待 <span style="color:#888;font-size:13px;">（便于消防员看到你，便于呼救）</span></p>
+      </section>
+      <section style="margin:0;padding:14px 16px;background:#fdf2ef;border:1px solid #f5c6c0;border-radius:3px;">
+        <p style="margin:0;"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#c0392b;color:#ffffff;border-radius:50%;font-size:12px;font-weight:bold;margin-right:10px;">5</span><span style="color:#c0392b;font-weight:bold;">不要躲卫生间。</span></p>
+        <p style="margin:8px 0 0 32px;color:#444;font-size:14px;line-height:1.7;">这是流传最广也最害人的一条假经验——卫生间通常没窗、空气不流通，你听不到外面，外面也看不到你。</p>
+      </section>
+    </section>
+
+    <p style="margin:0;color:#666666;font-style:italic;">游戏里"躲卫生间"是直接判定死亡的，我专门加了这条支线。</p>
+  </section>
+
+  <!-- ============ 第四节 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">04</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">几个反直觉、但真能救命的判断</h2>
+    </section>
+
+    <p style="margin:0 0 18px 0;">顺手把游戏里几个我专门标红的"反直觉点"列给你——</p>
+
+    <!-- 对照表 -->
+    <section style="margin:0 0 16px 0;">
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">着火了赶紧坐电梯下楼</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">电梯井就是烟囱，火警联动还可能把你直接送到着火层</p>
+        </section>
+      </section>
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">卫生间没火，躲那儿最安全</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">没窗、缺氧、消防员看不到你——<span style="font-weight:bold;color:#c0392b;">最致命的避难误区</span></p>
+        </section>
+      </section>
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">油锅起火浇盆水</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">高温油遇水瞬间爆燃，正确做法是盖锅盖 / 灭火毯</p>
+        </section>
+      </section>
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">电动车锂电池火用干粉灭火器</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">干粉对锂电池火 <span style="font-weight:bold;">基本无效</span>，必须用水基灭火器</p>
+        </section>
+      </section>
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">浓烟里屏一口气冲过去</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">屏气会让心率飙升、耗氧更快，30 秒就晕</p>
+        </section>
+      </section>
+
+      <section style="margin:0 0 10px 0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">撤离前先找钥匙、找钱包</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">命比锁重要，反锁了也无所谓</p>
+        </section>
+      </section>
+
+      <section style="margin:0;border:1px solid #e0e0e0;border-radius:3px;overflow:hidden;">
+        <section style="padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;">
+          <p style="margin:0;font-size:13px;color:#888;">你的本能反应</p>
+          <p style="margin:4px 0 0 0;font-weight:bold;">楼下有人喊"快下来"就跟着下</p>
+        </section>
+        <section style="padding:10px 14px;">
+          <p style="margin:0;font-size:13px;color:#c0392b;font-weight:bold;">现实里会发生什么</p>
+          <p style="margin:4px 0 0 0;">火场里人声混乱，必须以 <span style="font-weight:bold;">自己开门看到的烟</span> 为准</p>
+        </section>
+      </section>
+
+    </section>
+  </section>
+
+  <!-- ============ 第五节 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">05</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">关于这个游戏，几句话</h2>
+    </section>
+
+    <p style="margin:0 0 18px 0;">简单列下设计特点，方便你判断要不要点开——</p>
+
+    <section style="margin:0 0 14px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎第二人称叙事</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">所有文字都以"你"为主语：<em>"你被一阵刺耳的蜂鸣声惊醒。床头的电子钟显示：凌晨 02:47。"</em> 强迫你代入。</p>
+    </section>
+
+    <section style="margin:0 0 14px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎真实数据驱动</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">CO 致死浓度、轰燃临界温度、不同建筑的烟雾蔓延速度——全部来自 NFPA 和应急管理部的公开研究，不是我编的。</p>
+    </section>
+
+    <section style="margin:0 0 14px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎6 项状态联动，不是简单扣血</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">体力、清醒度、烟雾吸入量、惊恐值、伤情、体温。这些 <span style="font-weight:bold;">互相影响</span>——惊恐值过高，你会有 30% 概率自动选错。这个机制是为了模拟真实火场里"一步错、步步错"的连锁反应。</p>
+    </section>
+
+    <section style="margin:0 0 14px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎道德两难</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">80 岁的王奶奶腿脚不便，你救还是不救？陪她下楼可能害死你们俩，留她原地避险反而是对她最好的选择。游戏不给你"对错题"，给你 <span style="font-weight:bold;">人性瞬间</span>。</p>
+    </section>
+
+    <section style="margin:0 0 14px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎真实案例还原</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">S01 午夜住宅取材自近两年多起电动车锂电池火灾；彩蛋章节 1:1 还原了 2026 年 3 月 <span style="font-weight:bold;">太原杏花岭高层火</span> 和 2025 年 1 月 <span style="font-weight:bold;">洛杉矶 Palisades 山火</span> 的时间线。</p>
+    </section>
+
+    <section style="margin:0 0 20px 0;padding:16px 18px;background:#fafafa;border-radius:3px;border-left:3px solid #2c3e50;">
+      <p style="margin:0 0 6px 0;font-weight:bold;color:#2c3e50;font-size:15px;">▎复盘机制</p>
+      <p style="margin:0;color:#444;font-size:14px;line-height:1.75;">你死了不白死。每一局结束都会切到上帝视角回放，<span style="font-weight:bold;color:#c0392b;">红点标出致命决策</span>，给出真实数据和正确做法——这是"教育游戏"和"娱乐游戏"的分水岭。</p>
+    </section>
+
+    <section style="margin:0;padding:14px 16px;background:#fff8e1;border:1px dashed #f39c12;border-radius:3px;text-align:center;">
+      <p style="margin:0;font-size:14px;color:#666;">单局 8–15 分钟。<br>光 S01 一个场景就有 <span style="font-weight:bold;color:#2c3e50;">38 个节点、9 种结局</span>（4 死亡 + 4 存活 + 1 完美隐藏）</p>
+    </section>
+  </section>
+
+  <!-- ============ 第六节 / 结尾 ============ -->
+  <section style="margin:40px 0 28px 0;">
+    <section style="display:block;margin:0 0 20px 0;border-left:4px solid #c0392b;padding:4px 0 4px 14px;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#c0392b;font-weight:bold;letter-spacing:2px;">06</p>
+      <h2 style="margin:0;font-size:19px;font-weight:bold;color:#2c3e50;line-height:1.5;">最后</h2>
+    </section>
+
+    <p style="margin:0 0 16px 0;">五一是火灾高发期。</p>
+
+    <p style="margin:0 0 20px 0;font-weight:bold;color:#c0392b;font-size:16px;">出游、用电、聚会、电动车充电——每一项都是引信。</p>
+
+    <p style="margin:0 0 18px 0;">我做这个游戏最初的念头很简单：</p>
+
+    <section style="margin:0 0 24px 0;padding:20px 22px;background:#f5f5f5;border-left:4px solid #2c3e50;">
+      <p style="margin:0 0 12px 0;color:#333;line-height:1.8;">火灾逃生是公众安全教育里 <span style="font-weight:bold;">最难"真演练"</span> 的场景。你不可能让市民进真正的浓烟里学怎么撤离。</p>
+      <p style="margin:0;color:#333;line-height:1.8;">但如果你能在游戏里"死"上几次，<span style="font-weight:bold;">你大概率会记一辈子</span>。</p>
+    </section>
+
+    <p style="margin:0 0 16px 0;">把它转给你父母、你爱人、你孩子，<span style="font-weight:bold;">比转给我有用得多</span>。</p>
+
+    <p style="margin:0 0 24px 0;color:#666;">游戏链接放在文末。</p>
+
+    <section style="margin:0;padding:30px 20px;background:#2c3e50;color:#ffffff;border-radius:4px;text-align:center;">
+      <p style="margin:0 0 10px 0;color:#ffffff;font-size:15px;">你在游戏里"死"几次没关系——</p>
+      <p style="margin:0;color:#f39c12;font-size:17px;font-weight:bold;line-height:1.7;">希望你这辈子<br>不需要用上里面任何一条。</p>
+      <p style="margin:18px 0 0 0;font-size:24px;">🔥</p>
+    </section>
+  </section>
+
+  <!-- ============ 落款 ============ -->
+  <section style="margin:30px 0 0 0;padding:20px 0 0 0;border-top:1px solid #e0e0e0;text-align:center;">
+    <p style="margin:0 0 6px 0;font-size:13px;color:#999;letter-spacing:1px;">作者：YANG</p>
+    <p style="margin:0 0 6px 0;font-size:13px;color:#999;letter-spacing:1px;">这个五一在值班</p>
+    <p style="margin:0;font-size:12px;color:#bbb;letter-spacing:2px;">PROJECT · ESCAPE FROM THE FIRE</p>
+  </section>
+
+  <!-- 游戏链接占位（你自己替换） -->
+  <section style="margin:24px 0 0 0;padding:20px;background:#fef5f3;border:2px dashed #c0392b;border-radius:6px;text-align:center;">
+    <p style="margin:0 0 8px 0;font-size:13px;color:#c0392b;font-weight:bold;letter-spacing:1px;">▼ 游戏链接 / 二维码区域 ▼</p>
+    <p style="margin:0;font-size:13px;color:#888;">请在 135 编辑器里把这块替换成<br>你的游戏链接卡片或二维码图片</p>
+  </section>
+
+</section>
+
+</body>
+</html>

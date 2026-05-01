@@ -1,0 +1,102 @@
+%% ═══════════════════════════════════════════════════════════════════════════
+%% S01 午夜住宅 · 分支拓扑（严格与 src/data/scenes/s01-midnight.ts 对齐）
+%% 更新图时请以代码为准修改 s01-branch，再导出/同步本题图与 s01_branch_runtime.json
+%%
+%% ── 如何更方便地「看图 / 编辑」────────────────────────────────────────────
+%% • 交互可缩放网络图（推荐）：项目根目录执行
+%%      npx --yes serve . -p 4173
+%%   浏览器打开 http://localhost:4173/s01_branch_viewer.html
+%% • 矢量编辑：diagrams.net (draw.io) / yEd · 可把 s01_branch_runtime.json 手工导入或摆层
+%% • 类 Xmind 思维导图：Xmind/Freemind 不原生读 nextEventId 图；可用「鱼骨/逻辑图」模板手摆，
+%%   或 Freeplane (.mm XML) / Obsidian Canvas 拖拽；自动生成脑图可走 JSON→第三方转换工具
+%% • 大图导出：粘贴全文件到 https://mermaid.live 导出 SVG/PNG（节点多时仍较难读，优先 Viewer）
+%%
+%% ── 边样式 ─────────────────────────────────────────────────────────────────
+%%   ──► 无条件选项          ···► choice 上有 condition（库存/flag）
+%%
+%% ⚠️ 本图不含「购物/预算」节点（StartScreen 未接装备店时，带 inventory 条件的边在实机不可达）。
+%% ⚠️ 结局节点上的 ##REPLAY## 为元标记，此不画出。
+%% ═══════════════════════════════════════════════════════════════════════════
+
+flowchart TB
+
+  subgraph L["样式"]
+    direction LR
+    Ls["──────── 实线 = 无条件"]
+    Ld["━━━━━━━━ 虚线 = 有条件"]
+  end
+
+  subgraph A["序幕与开门"]
+    s01_start --> s01_alarm --> s01_first_reaction --> s01_judge_door
+    s01_judge_door --> s01_door_hot
+    s01_judge_door --> s01_door_hot_direct
+    s01_door_hot --> s01_evac_prep
+    s01_door_hot --> s01_shelter_room
+    s01_door_hot_direct --> s01_evac_prep
+    s01_door_hot_direct --> s01_hallway_judge
+  end
+
+  subgraph B["撤离 · 走廊 · 楼道口"]
+    s01_evac_prep -.->|inventory 含 smoke_hood<br/>三组选项之一| s01_assign_mask
+    s01_evac_prep -->|缺 smoke_hood<br/>三组选项之一| s01_evac_family
+    s01_assign_mask --> s01_evac_family
+    s01_evac_family --> s01_hallway_judge
+    s01_hallway_judge --> s01_stairs_vs_elevator
+    s01_hallway_judge --> s01_elevator_death
+  end
+
+  subgraph C["楼梯间主线"]
+    s01_stairs_vs_elevator --> s01_stairs_down
+    s01_stairs_vs_elevator -.->|hasItems water_based_ext<br/>消耗灭火器| s01_stairs_safe_pass
+    s01_stairs_vs_elevator --> s01_elevator_death
+    s01_stairs_down --> s01_stairs_5f
+    s01_stairs_down --> s01_stairs_crowd
+    s01_stairs_safe_pass -.->|flag smoke_mask_equipped| s01_ground_floor
+    s01_stairs_safe_pass --> s01_stairs_5f
+    s01_ground_floor --> s01_ending_safe_good
+    s01_stairs_5f --> s01_shelter_room
+    s01_stairs_5f --> s01_stairs_3f_smoke
+    s01_stairs_5f --> s01_shelter_other
+    s01_stairs_5f -.->|flag has_wet_towel| s01_smoke_collapse
+    s01_stairs_3f_smoke --> s01_shelter_room
+    s01_stairs_3f_smoke --> s01_smoke_collapse
+    s01_stairs_crowd --> s01_stairs_down
+    s01_stairs_crowd --> s01_stairs_crowd_fall
+    s01_stairs_crowd_fall --> s01_death_injury
+    s01_smoke_collapse --> s01_death_smoke
+  end
+
+  subgraph D["避难 · 救援 · 结局"]
+    s01_shelter_room --> s01_shelter_seal
+    s01_shelter_room --> s01_shelter_bathroom_death
+    s01_shelter_seal --> s01_shelter_call
+    s01_shelter_seal --> s01_shelter_wait
+    s01_shelter_seal --> s01_shelter_smoke_in
+    s01_shelter_call --> s01_shelter_wait
+    s01_shelter_wait --> s01_shelter_rescue
+    s01_shelter_wait --> s01_jump_death
+    s01_shelter_other --> s01_shelter_room
+    s01_shelter_other --> s01_smoke_collapse
+    s01_shelter_bathroom_death --> s01_death_smoke
+    s01_shelter_smoke_in --> s01_death_smoke
+    s01_shelter_rescue --> s01_ending_rescued
+    s01_shelter_rescue --> s01_ending_rescued_conflict
+    s01_ending_rescued --> s01_ending_safe_good
+    s01_ending_rescued_conflict --> s01_ending_safe_bad
+  end
+
+  subgraph X["电梯死亡链"]
+    s01_elevator_death --> s01_death_smoke
+  end
+
+  style L fill:#18181b,color:#e4e4e7
+  style A fill:#1e1b4b,color:#e0e7ff
+  style B fill:#1e293b,color:#e2e8f0
+  style C fill:#422006,color:#ffedd5
+  style D fill:#14532d,color:#dcfce7
+  style X fill:#450a0a,color:#fecaca
+  style s01_death_smoke fill:#450a0a,color:#fff
+  style s01_death_injury fill:#450a0a,color:#fff
+  style s01_jump_death fill:#450a0a,color:#fff
+  style s01_ending_safe_good fill:#14532d,color:#fff
+  style s01_ending_safe_bad fill:#365314,color:#fff

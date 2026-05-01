@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赛博火场 · UI 设计稿</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg-deep: #06080f;
+    --bg-mid: #0d1220;
+    --bg-elev: #161c2e;
+    --line: rgba(255,255,255,0.06);
+    --line-strong: rgba(255,255,255,0.12);
+    --fire: #f97316;
+    --fire-deep: #c2410c;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --safe: #14b8a6;
+    --info: #38bdf8;
+    --text: #e5e7eb;
+    --text-mute: #9ca3af;
+    --text-dim: #6b7280;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  body {
+    background: linear-gradient(180deg, #04060c 0%, #0a0e18 100%);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+
+  /* 手机外框 */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--bg-deep);
+    border-radius: 36px;
+    border: 1px solid var(--line-strong);
+    box-shadow:
+      0 30px 60px -15px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(255,255,255,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 状态栏 */
+  .ios-status {
+    height: 44px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    position: relative;
+    z-index: 30;
+  }
+
+  /* 通用 */
+  .glass {
+    background: rgba(13, 18, 32, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--line);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* 烟雾氛围 */
+  @keyframes drift {
+    0%, 100% { transform: translateX(0) translateY(0); opacity: 0.3; }
+    50% { transform: translateX(40px) translateY(-20px); opacity: 0.5; }
+  }
+  .smoke-layer {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .smoke-blob {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.12), transparent 70%);
+    filter: blur(40px);
+    animation: drift 8s ease-in-out infinite;
+  }
+  .smoke-blob-2 {
+    background: radial-gradient(circle, rgba(220,38,38,0.10), transparent 70%);
+    animation-delay: -3s;
+    animation-duration: 11s;
+  }
+
+  /* 文本动效 */
+  @keyframes pulse-warn {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .pulse-warn { animation: pulse-warn 1.6s ease-in-out infinite; }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .cursor::after {
+    content: '▋'; margin-left: 2px;
+    animation: blink 0.8s steps(1) infinite;
+    color: var(--fire);
+  }
+
+  /* 选项卡片悬停 */
+  .choice-card {
+    transition: all 200ms cubic-bezier(0.2, 0, 0.1, 1);
+    cursor: pointer;
+  }
+  .choice-card:hover {
+    transform: translateX(4px);
+    border-color: var(--line-strong);
+  }
+
+  /* 圆环 */
+  .ring-bg { stroke: rgba(255,255,255,0.08); }
+  .ring-fg { transition: stroke-dashoffset 1.2s ease-out; }
+
+  /* 标签条 */
+  .label-correct { background: rgba(20, 184, 166, 0.12); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.3); }
+  .label-good    { background: rgba(56, 189, 248, 0.10); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .label-wrong   { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .label-cond    { background: rgba(245, 158, 11, 0.10); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+  /* 时间警示 */
+  .time-warn {
+    background: linear-gradient(90deg, transparent, rgba(239,68,68,0.15), transparent);
+    background-size: 200% 100%;
+    animation: time-pulse 2s linear infinite;
+  }
+  @keyframes time-pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* 解释横幅 */
+  .annotation {
+    width: 390px;
+    margin-top: 12px;
+    color: var(--text-mute);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .annotation-title {
+    color: var(--fire);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body class="py-12 px-4">
+
+<!-- 顶部说明 -->
+<div class="max-w-5xl mx-auto mb-12 text-center">
+  <h1 class="text-4xl font-black tracking-wider text-white mb-2">
+    赛博火场 · 90秒
+    <span class="text-xs font-normal text-orange-400 align-top ml-2">UI 设计稿 v0.1</span>
+  </h1>
+  <p class="text-sm text-gray-400 mb-1">五个关键画面 · 移动端优先 · 所有数据为占位演示</p>
+  <p class="text-xs text-gray-600">向下滚动查看每屏 · 右侧灰字为设计意图说明</p>
+</div>
+
+<!-- 屏幕容器 -->
+<div class="max-w-7xl mx-auto space-y-20">
+
+<!-- ============================================ -->
+<!-- 屏 1: 启动页 -->
+<!-- ============================================ -->
+<section class="flex flex-wrap gap-8 justify-center items-start">
+  <div class="phone">
+    <div class="phone-screen" style="background: linear-gradient(180deg, #1a0a05 0%, #06080f 60%, #0a0e18 100%);">
+      <!-- 状态栏 -->
+      <div class="ios-status"><span>9:41</span><span class="text-xs">●●● 5G ▮</span></div>
+
+      <!-- 烟雾氛围 -->
+      <div class="smoke-layer">
+        <div class="smoke-blob" style="top: -100px; left: -100px;"></div>
+        <div class="smoke-blob smoke-blob-2" style="bottom: -100px; right: -100px;"></div>
+      </div>
+
+      <!-- 主体 -->
+      <div class="absolute inset-0 flex flex-col items-center justify-between p-8 pt-14 z-20">
+        <!-- 标志 -->
+        <div class="text-center">
+          <div class="text-xs tracking-[0.3em] text-orange-400/70 mb-3">CYBER FIRE ESCAPE</div>
+          <div class="text-[64px] leading-none font-black text-orange-500 mb-1" style="text-shadow: 0 0 30px rgba(249,115,22,0.5), 0 0 60px rgba(249,115,22,0.3);">
+            赛博火场
+          </div>
+          <div class="text-[80px] leading-none font-black text-white -mt-2">90<span class="text-orange-500">"</span></div>
+          <div class="text-sm tracking-[0.5em] text-gray-500 mt-2">家 庭 篇</div>
+        </div>
+
+        <!-- 火焰图形 -->
+        <div class="relative w-32 h-32 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full" style="background: radial-gradient(circle, rgba(249,115,22,0.4), transparent 60%); filter: blur(20px); animation: pulse-warn 2s ease-in-out infinite;"></div>
+          <svg width="80" height="80" viewBox="0 0 80 80" class="relative">
+            <path d="M40 70 C 20 70, 15 50, 25 35 C 25 50, 35 50, 40 35 C 45 25, 55 20, 55 35 C 65 30, 65 50, 60 60 C 55 68, 48 70, 40 70 Z"
+                  fill="url(#flame-grad)"/>
+            <defs>
+              <linearGradient id="flame-grad" x1="0" x2="0" y1="100%" y2="0">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="w-full space-y-3">
+          <p class="text-center text-sm text-gray-300 leading-relaxed mb-6">
+            一场火灾。<br>
+            你做的<span class="text-orange-400 font-medium">每一个选择</span>都决定生死。
+          </p>
+
+          <!-- 主按钮 -->
+          <button class="w-full py-4 rounded-xl font-bold tracking-widest text-base relative overflow-hidden group"
+                  style="background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.6), inset 0 1px 0 rgba(255,255,255,0.2);">
+            <span class="relative z-10">开 始 逃 生</span>
+          </button>
+          <button class="w-full py-3 rounded-xl text-sm text-gray-400 border border-white/10 backdrop-blur-sm hover:border-white/30 transition-colors">
+            历 史 战 绩
+          </button>
+        </div>
+
+        <p class="text-[10px] text-gray-600 text-center leading-relaxed mt-6">
+          杭州市消防救援支队 全媒体中心出品<br>
+          严肃游戏 · 寓教于乐
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <div class="annotation-title">屏 01 · 启动页</div>
+    <p>核心改动：</p>
+    <ul class="list-disc pl-4 space-y-1 mt-2">
+      <li>大字体 <strong class="text-white">90"</strong> 替代"90秒"，强化"倒计时"焦虑感</li>
+      <li>主按钮采用渐变橙 + 光晕投影，触感更明显</li>
+      <li>装饰性火焰 + 烟雾光晕（动态），氛围立刻成立</li>
+      <li>新增"历史战绩"次按钮预留——存玩家最佳分</li>
+      <li>暗深底色 + 暖光斑，代替原纯黑背景</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- 屏 2: 游戏中 - 警报触发（剧情节点） -->
+<!-- ============================================ -->
+<section class="flex flex-wrap gap-8 justify-center items-start">
+  <div class="phone">
+    <div class="phone-screen" style="background: var(--bg-deep);">
+      <!-- 背景图（叠暗） -->
+      <div class="absolute inset-0 z-0">
+        <div style="background: radial-gradient(ellipse at top, rgba(220, 38, 38, 0.3) 0%, transparent 50%), linear-gradient(180deg, #2a0d05 0%, #0a0e18 60%); width: 100%; height: 100%;"></div>
+        <div class="smoke-blob smoke-blob-2" style="top: 10%; left: 30%;"></div>
+      </div>
+
+      <!-- 状态栏 -->
+      <div class="ios-status relative z-30"><span>9:41</span><span class="text-xs">●●● 5G ▮</span></div>
+
+      <!-- HUD 顶部 -->
+      <div class="absolute top-12 left-0 right-0 px-4 z-20">
+        <div class="glass rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-red-500 pulse-warn"></div>
+              <span class="text-[10px] tracking-[0.2em] text-red-400 font-bold">02:47 火警</span>
+            </div>
+            <span class="text-xs text-gray-400 mono">家-卧室</span>
+          </div>
+
+          <!-- 数值条 -->
+          <div class="grid grid-cols-3 gap-2 text-[9px]">
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-500">烟雾</span><span class="text-gray-300 mono">12</span></div>
+              <div class="h-1 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-yellow-500/60" style="width: 12%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-500">惊恐</span><span class="text-gray-300 mono">25</span></div>
+              <div class="h-1 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-orange-500/60" style="width: 25%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-500">体力</span><span class="text-gray-300 mono">100</span></div>
+              <div class="h-1 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-teal-500/60" style="width: 100%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 时间累计条 -->
+        <div class="time-warn h-0.5 mt-2 rounded-full"></div>
+      </div>
+
+      <!-- 剧情主体 -->
+      <div class="absolute inset-x-0 top-44 bottom-32 flex flex-col px-5 z-10 overflow-hidden">
+        <div class="flex-1 flex items-center">
+          <div class="space-y-3">
+            <!-- 章节标记 -->
+            <div class="text-[10px] tracking-[0.3em] text-orange-400/80">A · 警 报</div>
+
+            <!-- 文本（打字机效果暗示） -->
+            <p class="text-[15px] leading-[1.9] text-gray-100">
+              凌晨 <span class="font-bold text-red-400 mono">02:47</span>，
+              你被一阵尖锐的蜂鸣声惊醒。
+            </p>
+            <p class="text-[15px] leading-[1.9] text-gray-300">
+              是<span class="text-orange-300">烟雾报警器</span>。
+              卧室里弥漫着焦糊味——塑料燃烧的气味。
+            </p>
+            <p class="text-[15px] leading-[1.9] text-gray-400 cursor">
+              你的心脏猛跳了一下——这不是演习
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 选项区 -->
+      <div class="absolute inset-x-0 bottom-0 p-4 z-20 glass rounded-t-2xl border-t" style="border-color: var(--line-strong);">
+        <div class="text-[10px] text-gray-500 mb-2 tracking-wider">如何反应？</div>
+        <div class="space-y-2">
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02] hover:bg-white/[0.05]">
+            <div class="text-[14px] text-white">立刻翻身起床</div>
+          </button>
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02]">
+            <div class="text-[14px] text-gray-200">再睡 5 分钟……可能是误报</div>
+          </button>
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02]">
+            <div class="text-[14px] text-gray-200">关掉报警器，继续睡</div>
+          </button>
+        </div>
+
+        <!-- 工具栏 -->
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/5">
+          <button class="flex items-center gap-1.5 text-[11px] text-gray-500 hover:text-gray-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            背包 <span class="text-gray-600">(0)</span>
+          </button>
+          <button class="flex items-center gap-1.5 text-[11px] text-gray-500 hover:text-gray-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11 11 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            手 机
+          </button>
+          <span class="text-[10px] text-gray-600 mono">已用 00:15</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <div class="annotation-title">屏 02 · 剧情节点</div>
+    <p>核心改动：</p>
+    <ul class="list-disc pl-4 space-y-1 mt-2">
+      <li><strong class="text-white">顶部 HUD</strong> — 当前位置 + 三大数值实时进度条（烟雾/惊恐/体力），代替无信息感的纯计时</li>
+      <li><strong class="text-white">章节标记</strong>（A · 警报）让玩家有进度感知</li>
+      <li><strong class="text-white">底部选项区</strong> 用毛玻璃面板 + 圆角，与剧情区视觉分离</li>
+      <li>选项故意 <strong class="text-white">不显式标"正确/错误"</strong>——保持代入感，把判断留给玩家</li>
+      <li>红色脉动条暗示<strong class="text-white">时间紧迫</strong>，无需明显倒计时数字</li>
+      <li>剧情背景渐变（红光从顶部漫延），氛围替代具体配图</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- 屏 3: 关键决策点 - 5F 浓烟（含条件分支） -->
+<!-- ============================================ -->
+<section class="flex flex-wrap gap-8 justify-center items-start">
+  <div class="phone">
+    <div class="phone-screen" style="background: var(--bg-deep);">
+      <!-- 浓烟氛围背景 -->
+      <div class="absolute inset-0 z-0">
+        <div style="background: radial-gradient(ellipse at bottom, rgba(220, 38, 38, 0.4) 0%, transparent 50%), linear-gradient(180deg, #1a1208 0%, #2a0d05 100%); width: 100%; height: 100%;"></div>
+        <div class="smoke-blob" style="bottom: 0; left: 50%; transform: translateX(-50%) scale(2);"></div>
+      </div>
+
+      <div class="ios-status relative z-30"><span>9:41</span><span class="text-xs">●●● 5G ▮</span></div>
+
+      <!-- HUD - 数值升高 -->
+      <div class="absolute top-12 left-0 right-0 px-4 z-20">
+        <div class="glass rounded-xl p-3" style="background: rgba(40, 18, 8, 0.7);">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-red-500 pulse-warn"></div>
+              <span class="text-[10px] tracking-[0.2em] text-red-400 font-bold">03:42 危险</span>
+            </div>
+            <span class="text-xs text-orange-300 mono">5楼楼梯间</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-[9px]">
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-400">烟雾</span><span class="text-red-400 mono font-bold">68</span></div>
+              <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-500 to-red-500" style="width: 68%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-400">惊恐</span><span class="text-orange-400 mono">52</span></div>
+              <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-orange-500/80" style="width: 52%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-gray-400">体力</span><span class="text-yellow-400 mono">75</span></div>
+              <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-teal-500/60" style="width: 75%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 剧情 -->
+      <div class="absolute inset-x-0 top-40 bottom-[280px] flex flex-col px-5 z-10 overflow-hidden">
+        <div class="space-y-2.5">
+          <div class="text-[10px] tracking-[0.3em] text-red-400/80 pulse-warn">E · 5F 浓烟</div>
+          <p class="text-[14px] leading-[1.8] text-gray-200">
+            下到 <span class="text-orange-300 font-bold">5 楼</span>，烟雾明显变浓。
+          </p>
+          <p class="text-[14px] leading-[1.8] text-gray-300">
+            下方传来的不是绿色出口指示灯，而是<span class="text-red-400">跳动的橘红色光芒</span>。
+          </p>
+          <p class="text-[14px] leading-[1.8] text-gray-400">
+            妻子咳嗽起来。孩子开始哭。
+          </p>
+        </div>
+      </div>
+
+      <!-- 选项 - 含条件分支 -->
+      <div class="absolute inset-x-0 bottom-0 p-4 z-20 glass rounded-t-2xl border-t" style="border-color: var(--line-strong);">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] text-gray-500 tracking-wider">怎么办？</span>
+          <span class="text-[9px] text-gray-600">3 选 1</span>
+        </div>
+        <div class="space-y-2">
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02]">
+            <div class="text-[13px] text-white mb-0.5">折返回 7 楼避难</div>
+            <div class="text-[10px] text-gray-500">下面不能走了</div>
+          </button>
+
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02]">
+            <div class="text-[13px] text-gray-100 mb-0.5">敲 5 楼住户的门求助</div>
+            <div class="text-[10px] text-gray-500">就近避难</div>
+          </button>
+
+          <!-- 条件选项 - 装备激活时高亮 -->
+          <button class="choice-card w-full text-left p-3 rounded-lg border bg-amber-500/[0.08]" style="border-color: rgba(245, 158, 11, 0.4); box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.05);">
+            <div class="flex items-start justify-between">
+              <div class="flex-1">
+                <div class="text-[13px] text-amber-200 mb-0.5">用湿毛巾捂住口鼻，硬冲下去</div>
+                <div class="text-[10px] text-amber-400/70">⚠ 你的背包：湿毛巾 ×1</div>
+              </div>
+              <span class="chip label-cond shrink-0 ml-2">条件</span>
+            </div>
+          </button>
+
+          <button class="choice-card w-full text-left p-3 rounded-lg border border-white/8 bg-white/[0.02]">
+            <div class="text-[13px] text-gray-300 mb-0.5">硬冲下去，快到了！</div>
+            <div class="text-[10px] text-gray-500">不顾一切冲过浓烟区</div>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/5">
+          <button class="flex items-center gap-1.5 text-[11px] text-amber-400 hover:text-amber-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            背包 <span class="text-amber-500 font-bold">(2)</span>
+          </button>
+          <button class="flex items-center gap-1.5 text-[11px] text-gray-500">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11 11 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            手 机
+          </button>
+          <span class="text-[10px] text-red-400 mono pulse-warn">用时 03:42</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <div class="annotation-title">屏 03 · 关键决策点</div>
+    <p>核心改动：</p>
+    <ul class="list-disc pl-4 space-y-1 mt-2">
+      <li><strong class="text-white">数值条变红</strong>（烟雾 68）— 不需要数字，颜色就告诉你"危险"</li>
+      <li><strong class="text-white">条件选项高亮</strong>—— 因为你拿了湿毛巾，第 3 项琥珀色边框 + "条件"chip + 提示背包内容。让玩家清楚"为什么我能选这个"</li>
+      <li>选项加 <strong class="text-white">副标题/提示</strong>，缓解纯文字按钮的认知负担</li>
+      <li>背包数字显眼变 <strong class="text-amber-300">琥珀色 (2)</strong>——视觉提示"装备影响选项"</li>
+      <li>章节标记 <span class="text-red-400">闪烁</span> 强化紧张感</li>
+      <li>计时器变红色脉冲——视觉化紧迫</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- 屏 4: 死亡结局 -->
+<!-- ============================================ -->
+<section class="flex flex-wrap gap-8 justify-center items-start">
+  <div class="phone">
+    <div class="phone-screen" style="background: linear-gradient(180deg, #100408 0%, #04060c 100%);">
+      <div class="ios-status relative z-30"><span>9:41</span><span class="text-xs">●●● 5G ▮</span></div>
+
+      <!-- 死亡氛围 -->
+      <div class="absolute inset-0 z-0">
+        <div style="background: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.3) 0%, transparent 70%); width: 100%; height: 100%;"></div>
+      </div>
+
+      <div class="absolute inset-0 flex flex-col px-6 pt-16 pb-8 z-20">
+        <!-- 顶部标题 -->
+        <div class="text-center">
+          <div class="text-[10px] tracking-[0.5em] text-red-500/70 mb-3">G A M E   O V E R</div>
+          <div class="inline-block">
+            <svg width="56" height="56" viewBox="0 0 56 56" class="mx-auto mb-3">
+              <circle cx="28" cy="28" r="26" stroke="rgba(239,68,68,0.3)" stroke-width="1.5" fill="none"/>
+              <path d="M18 22 Q 28 14, 38 22 M 18 30 Q 28 22, 38 30 M 18 38 Q 28 30, 38 38"
+                    stroke="#dc2626" stroke-width="1.5" fill="none" opacity="0.7"/>
+            </svg>
+          </div>
+          <h2 class="text-3xl font-black text-red-500 mb-1" style="text-shadow: 0 0 30px rgba(220,38,38,0.4);">浓烟窒息</h2>
+          <p class="text-xs text-gray-500 tracking-widest">UNCONSCIOUS BY SMOKE</p>
+        </div>
+
+        <!-- 评分 -->
+        <div class="flex justify-center my-8">
+          <div class="relative w-32 h-32">
+            <svg width="128" height="128" class="-rotate-90">
+              <circle cx="64" cy="64" r="56" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="none"/>
+              <circle cx="64" cy="64" r="56" stroke="#dc2626" stroke-width="6" fill="none"
+                      stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                      style="filter: drop-shadow(0 0 8px rgba(220,38,38,0.5));"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="text-4xl font-black text-red-500 mono">0</div>
+              <div class="text-[10px] text-gray-600 mt-0.5">/100</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 死因描述 -->
+        <div class="glass rounded-xl p-4 mb-4" style="border-color: rgba(239,68,68,0.2);">
+          <p class="text-[13px] text-gray-300 leading-[1.8]">
+            你吸入了过量浓烟，倒在火场之中。<br>
+            浓烟中的<span class="text-red-400 font-medium">一氧化碳</span>让你在几分钟内失去意识——
+            这是火灾死亡的<span class="text-red-400 font-bold">第一杀手</span>。
+          </p>
+        </div>
+
+        <!-- 数据 -->
+        <div class="grid grid-cols-3 gap-2 mb-6">
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-2xl font-black text-white mono">14</div>
+            <div class="text-[9px] text-gray-500 tracking-wider">决策</div>
+          </div>
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-2xl font-black text-teal-400 mono">7</div>
+            <div class="text-[9px] text-gray-500 tracking-wider">正确</div>
+          </div>
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-2xl font-black text-red-400 mono">3</div>
+            <div class="text-[9px] text-gray-500 tracking-wider">错误</div>
+          </div>
+        </div>
+
+        <!-- 关键错误 -->
+        <div class="rounded-xl p-3 mb-6" style="background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2);">
+          <div class="text-[10px] text-red-400 tracking-widest mb-1.5 font-bold">致命决策</div>
+          <p class="text-[12px] text-gray-300 leading-relaxed">
+            5F 浓烟区，你选了"<span class="text-amber-300">湿毛巾硬冲</span>"。
+            湿毛巾对烟尘有过滤，但<strong class="text-white">完全挡不住 CO</strong>——
+            这是火灾最广泛的误区之一。
+          </p>
+        </div>
+
+        <!-- 按钮 -->
+        <div class="flex gap-3 mt-auto">
+          <button class="flex-1 py-3 rounded-xl text-sm font-bold text-white" style="background: linear-gradient(135deg, #dc2626, #991b1b); box-shadow: 0 8px 24px -8px rgba(220,38,38,0.5);">
+            重 新 开 始
+          </button>
+          <button class="flex-1 py-3 rounded-xl text-sm font-bold text-teal-300 border border-teal-500/40 hover:bg-teal-500/10">
+            查 看 复 盘
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <div class="annotation-title">屏 04 · 死亡结局</div>
+    <p>核心改动：</p>
+    <ul class="list-disc pl-4 space-y-1 mt-2">
+      <li><strong class="text-white">死因明确</strong>——用大字号 + 中英对照标题（"浓烟窒息 / UNCONSCIOUS BY SMOKE"）</li>
+      <li>评分环 <strong class="text-white">0/100</strong> 红色脉冲，无歧义"你死了"</li>
+      <li><strong class="text-white">死因卡片</strong> 用红框毛玻璃面板，把"为什么死"讲清楚</li>
+      <li>新增 <strong class="text-white">"致命决策"卡片</strong>——直接指出导致死亡的那一步选择 + 教学解释，这是当前游戏完全缺失的</li>
+      <li>统计三宫格：决策 14 / 正确 7 / 错误 3——量化反馈</li>
+      <li>主按钮"重新开始"红色，次按钮"查看复盘"青色对比</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- 屏 5: 完美结局 + 复盘时间线 -->
+<!-- ============================================ -->
+<section class="flex flex-wrap gap-8 justify-center items-start">
+  <div class="phone">
+    <div class="phone-screen" style="background: linear-gradient(180deg, #051914 0%, #06080f 100%);">
+      <div class="ios-status relative z-30"><span>9:41</span><span class="text-xs">●●● 5G ▮</span></div>
+
+      <!-- 胜利氛围 -->
+      <div class="absolute inset-0 z-0">
+        <div style="background: radial-gradient(ellipse at top, rgba(20, 184, 166, 0.2) 0%, transparent 60%); width: 100%; height: 100%;"></div>
+      </div>
+
+      <div class="absolute inset-0 flex flex-col px-6 pt-12 pb-6 z-20 overflow-y-auto">
+        <!-- 标题 -->
+        <div class="text-center mb-4">
+          <div class="text-[10px] tracking-[0.5em] text-teal-400/80 mb-2">▲ MISSION  COMPLETE ▲</div>
+          <h2 class="text-3xl font-black text-white mb-1" style="text-shadow: 0 0 30px rgba(20,184,166,0.4);">
+            完 美 撤 离
+          </h2>
+        </div>
+
+        <!-- 评分 -->
+        <div class="flex justify-center mb-5">
+          <div class="relative w-36 h-36">
+            <svg width="144" height="144" class="-rotate-90">
+              <circle cx="72" cy="72" r="64" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="none"/>
+              <circle cx="72" cy="72" r="64" stroke="url(#score-grad)" stroke-width="6" fill="none"
+                      stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="60.32"
+                      style="filter: drop-shadow(0 0 12px rgba(20,184,166,0.6));"/>
+              <defs>
+                <linearGradient id="score-grad" gradientTransform="rotate(90)">
+                  <stop offset="0%" stop-color="#14b8a6"/>
+                  <stop offset="100%" stop-color="#22d3ee"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="text-5xl font-black text-white mono leading-none">85</div>
+              <div class="text-[10px] text-gray-500 mt-1">/100</div>
+              <div class="flex gap-0.5 mt-1.5">
+                <span class="text-amber-400">★</span><span class="text-amber-400">★</span>
+                <span class="text-amber-400">★</span><span class="text-amber-400">★</span>
+                <span class="text-amber-400/30">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 描述 -->
+        <p class="text-[13px] text-gray-300 leading-[1.8] text-center mb-5 px-2">
+          你做出了正确的判断，安全撤离到楼下。
+          <span class="text-teal-300">你的冷静和正确决策挽救了生命。</span>
+        </p>
+
+        <!-- 关键统计 -->
+        <div class="grid grid-cols-4 gap-2 mb-5">
+          <div class="text-center p-2 rounded-lg" style="background: rgba(20,184,166,0.08); border: 1px solid rgba(20,184,166,0.15);">
+            <div class="text-xl font-black text-teal-300 mono">14</div>
+            <div class="text-[9px] text-gray-500">决策</div>
+          </div>
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-xl font-black text-white mono">11</div>
+            <div class="text-[9px] text-gray-500">正确</div>
+          </div>
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-xl font-black text-amber-300 mono">+50</div>
+            <div class="text-[9px] text-gray-500">功德</div>
+          </div>
+          <div class="text-center p-2 rounded-lg bg-white/[0.03]">
+            <div class="text-xl font-black text-white mono">04:08</div>
+            <div class="text-[9px] text-gray-500">用时</div>
+          </div>
+        </div>
+
+        <!-- 关键路径回顾 -->
+        <div class="mb-5">
+          <div class="text-[10px] text-gray-400 tracking-[0.2em] mb-3 flex items-center gap-2">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-white/20"></span>
+            <span>你的关键决策</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-white/20"></span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-start gap-2.5">
+              <div class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center">
+                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="flex-1 text-[12px]">
+                <span class="text-gray-200">立刻起床</span><span class="text-gray-600 mx-1.5">·</span><span class="text-gray-500">A-2</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center">
+                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="flex-1 text-[12px]">
+                <span class="text-gray-200">用手背试温</span><span class="text-gray-600 mx-1.5">·</span><span class="text-gray-500">B-1</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center">
+                <span class="text-[9px] text-cyan-400 font-bold">⚐</span>
+              </div>
+              <div class="flex-1 text-[12px]">
+                <span class="text-gray-200">敲王奶奶门提醒</span><span class="text-gray-600 mx-1.5">·</span><span class="text-gray-500">D-1</span>
+                <span class="text-amber-400 ml-1.5 mono text-[10px]">+30 功德</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center">
+                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="flex-1 text-[12px]">
+                <span class="text-gray-200">折返避难</span><span class="text-gray-600 mx-1.5">·</span><span class="text-gray-500">E-2</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
+                <span class="text-[10px] text-amber-400 font-bold">!</span>
+              </div>
+              <div class="flex-1 text-[12px]">
+                <span class="text-gray-200">关门躲卧室</span><span class="text-gray-600 mx-1.5">·</span><span class="text-gray-500">F-1</span>
+                <span class="text-amber-400 ml-1.5 text-[10px]">次优</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 知识点提示 -->
+        <div class="rounded-lg p-3 mb-5" style="background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.15);">
+          <div class="text-[10px] text-cyan-400 tracking-widest mb-1.5 font-bold">💡 一句话学到</div>
+          <p class="text-[12px] text-gray-300 leading-relaxed">
+            火灾中"<strong class="text-white">先报警 + 关门 + 堵缝 + 找窗呼救</strong>"是
+            原地避难的标准流程，缺一不可。
+          </p>
+        </div>
+
+        <!-- 按钮 -->
+        <div class="flex gap-3">
+          <button class="flex-1 py-3 rounded-xl text-sm font-bold text-white" style="background: linear-gradient(135deg, #14b8a6, #0891b2); box-shadow: 0 8px 24px -8px rgba(20,184,166,0.5);">
+            分 享 战 绩
+          </button>
+          <button class="flex-1 py-3 rounded-xl text-sm font-bold text-gray-300 border border-white/15 hover:bg-white/5">
+            再 玩 一 次
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <div class="annotation-title">屏 05 · 完美结局 + 复盘</div>
+    <p>核心改动：</p>
+    <ul class="list-disc pl-4 space-y-1 mt-2">
+      <li><strong class="text-white">分数环用渐变色</strong>（青→蓝），加 5 星评级直观</li>
+      <li>四宫格统计：决策 / 正确 / 功德 / 用时——比当前的"决策/正确/错误"更全面</li>
+      <li><strong class="text-white">"你的关键决策"时间线</strong> ★核心新增★ —— 把游戏走过的关键路径列出来，玩家能一眼看到"我做对了什么、什么是次优"。这是游戏的<strong class="text-white">教育核心</strong>，但当前 UI 完全没有</li>
+      <li>每条路径有图标分级：✓ 正确 / ⚐ 助人 / ! 次优</li>
+      <li>"一句话学到"知识点卡片——下次玩家看 5 秒就记住</li>
+      <li>主按钮变青色（"分享战绩"），强调正向社交属性</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- 设计系统总结 -->
+<!-- ============================================ -->
+<section class="max-w-5xl mx-auto mt-20 mb-10 px-6">
+  <div class="border-t border-white/10 pt-10">
+    <h2 class="text-2xl font-bold text-white mb-1">设计系统</h2>
+    <p class="text-sm text-gray-500 mb-8">如果你确认这个方向，我会把它系统化嵌入项目</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- 色板 -->
+      <div>
+        <h3 class="text-sm font-bold text-orange-400 mb-3 tracking-widest">色 板</h3>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #06080f;"></div><div><div class="text-xs font-mono text-white">#06080f</div><div class="text-[10px] text-gray-500">深底 / bg-deep</div></div></div>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #f97316;"></div><div><div class="text-xs font-mono text-white">#f97316</div><div class="text-[10px] text-gray-500">主火橙 / fire</div></div></div>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #ef4444;"></div><div><div class="text-xs font-mono text-white">#ef4444</div><div class="text-[10px] text-gray-500">警示红 / danger</div></div></div>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #14b8a6;"></div><div><div class="text-xs font-mono text-white">#14b8a6</div><div class="text-[10px] text-gray-500">安全青 / safe</div></div></div>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #f59e0b;"></div><div><div class="text-xs font-mono text-white">#f59e0b</div><div class="text-[10px] text-gray-500">条件琥珀 / cond</div></div></div>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg" style="background: #38bdf8;"></div><div><div class="text-xs font-mono text-white">#38bdf8</div><div class="text-[10px] text-gray-500">提示蓝 / info</div></div></div>
+        </div>
+      </div>
+
+      <!-- 字号 -->
+      <div>
+        <h3 class="text-sm font-bold text-orange-400 mb-3 tracking-widest">字 号</h3>
+        <div class="space-y-3">
+          <div class="flex items-baseline gap-3"><span class="text-[80px] leading-none font-black text-white">A</span><span class="text-xs text-gray-500">80px · 标题数字</span></div>
+          <div class="flex items-baseline gap-3"><span class="text-3xl font-black text-white">结局</span><span class="text-xs text-gray-500">30px · 结局标题</span></div>
+          <div class="flex items-baseline gap-3"><span class="text-[15px] text-gray-200">剧情正文</span><span class="text-xs text-gray-500">15px · 行高 1.9</span></div>
+          <div class="flex items-baseline gap-3"><span class="text-[13px] text-gray-200">选项主文</span><span class="text-xs text-gray-500">13px</span></div>
+          <div class="flex items-baseline gap-3"><span class="text-[10px] tracking-widest text-orange-400">章 节 标 记</span><span class="text-xs text-gray-500">10px · 字距 0.3em</span></div>
+          <div class="flex items-baseline gap-3"><span class="text-xs font-mono text-gray-300">02:47</span><span class="text-xs text-gray-500">12px mono · 数字</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设计原则 -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+        <div class="text-orange-400 text-xs font-bold tracking-widest mb-2">原 则 一</div>
+        <h4 class="text-white font-bold mb-1">数据可视化</h4>
+        <p class="text-xs text-gray-400 leading-relaxed">用进度条和颜色变化代替数字。烟雾从 12 → 68 时，玩家不需要看数字，看条颜色就知道情况恶化了。</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+        <div class="text-orange-400 text-xs font-bold tracking-widest mb-2">原 则 二</div>
+        <h4 class="text-white font-bold mb-1">无侵入提示</h4>
+        <p class="text-xs text-gray-400 leading-relaxed">不告诉玩家"这个选项是正确的"。但条件分支（装备激活）必须高亮——玩家知道自己手里的东西能用。</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+        <div class="text-orange-400 text-xs font-bold tracking-widest mb-2">原 则 三</div>
+        <h4 class="text-white font-bold mb-1">教育优先</h4>
+        <p class="text-xs text-gray-400 leading-relaxed">死亡画面的"致命决策"卡片 + 完美结局的"关键决策时间线"。这是严肃游戏的核心目标——让玩家学到东西。</p>
+      </div>
+    </div>
+
+    <!-- 实施步骤 -->
+    <div class="mt-12 p-6 rounded-xl border border-orange-500/20" style="background: linear-gradient(135deg, rgba(249,115,22,0.05), rgba(249,115,22,0.02));">
+      <h3 class="text-orange-400 font-bold mb-4 tracking-widest text-sm">如 果 你 确 认 这 版 方 向</h3>
+      <ol class="space-y-2 text-sm text-gray-300">
+        <li><span class="text-orange-400 font-bold mr-2">1.</span>Phase 1 · 抽出色板与字号到 tailwind.config.js（30 分钟）</li>
+        <li><span class="text-orange-400 font-bold mr-2">2.</span>Phase 2 · 重写 StatusBar 为 HUD 三栏数值条（1 小时）</li>
+        <li><span class="text-orange-400 font-bold mr-2">3.</span>Phase 3 · 改 Choices 卡片化 + 条件分支高亮（1 小时）</li>
+        <li><span class="text-orange-400 font-bold mr-2">4.</span>Phase 4 · 重写 GameOver 加死因卡 + 致命决策卡（1.5 小时）</li>
+        <li><span class="text-orange-400 font-bold mr-2">5.</span>Phase 5 · 重写 ReplayScreen 为关键决策时间线（2 小时）</li>
+        <li><span class="text-orange-400 font-bold mr-2">6.</span>Phase 6 · StartScreen 视觉升级 + 烟雾粒子动画（30 分钟）</li>
+      </ol>
+      <p class="text-xs text-gray-500 mt-4">合计约 <span class="text-white font-bold">6.5 小时</span> 工作量。可以分阶段做，每个 Phase 都不会破坏游戏功能。</p>
+    </div>
+
+    <p class="text-center text-xs text-gray-600 mt-12 pb-4">
+      赛博火场 · 90秒 · UI 设计稿 v0.1<br>
+      生成时间：2026-05-01
+    </p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+{
+  "title": "赛博火场·90秒 S01 午夜住宅 分支图 V2.0",
+  "note": "nodes[].prompt 为玩家可见题干（可从本文件统一改文案）；Mermaid 同内容见 s01_branch_tree_v2.mmd",
+  "nodes": [
+    {
+      "id": "shop",
+      "label": "购物阶段",
+      "line": "0",
+      "type": "system",
+      "prompt": "预算：¥10,000。这是游戏开始前的配置阶段，玩家通过购物车做出策略选择。购买结果将决定整个游戏的选项和可能结局。"
+    },
+    {
+      "id": "s01_start",
+      "label": "开端",
+      "line": "A-1",
+      "prompt": "11月的夜晚，寒意渐浓。你住在城市公寓7楼，和妻子、5岁的孩子、还有一只橘猫住在一起。\n睡前你们一切如常：给孩子讲了睡前故事，检查了门窗，给手机插上充电器。\n窗外风声渐起。你沉沉睡去……"
+    },
+    {
+      "id": "s01_alarm",
+      "label": "凌晨警报",
+      "line": "A-2",
+      "prompt": "凌晨 02:47，你被一阵尖锐的蜂鸣声惊醒。\n是烟雾报警器！\n卧室里弥漫着一股焦糊味。墙上的报警器正在闪烁红光。\n床头的电子钟显示：02:47。\n你的心脏猛跳了一下——这不是演习。"
+    },
+    {
+      "id": "s01_first_reaction",
+      "label": "第一反应",
+      "line": "A-3",
+      "prompt": "你睡意朦胧地从床上起来，脚踩在冰冷的地板上。空气中焦糊味更浓了——是塑料燃烧的味道。\n你听到外面隐约有噼啪声。\n你的妻子也醒了，睡眼惺忪地问：「怎么了……？」\n角落里传来猫叫声。"
+    },
+    {
+      "id": "s01_judge_door",
+      "label": "判断门温",
+      "line": "B-1",
+      "prompt": "你走到卧室门前，手已经放在了门把手上。\n突然你想起在什么地方看到过——开门前要先判断门外的情况。"
+    },
+    {
+      "id": "s01_door_hot",
+      "label": "门温正常",
+      "line": "B-2",
+      "prompt": "你小心地用手背触碰门把手——\n微微发热，但还不烫手。\n你稍微松了一口气，但马上绷紧了神经。\n你缓缓拉开一条门缝——\n一股淡烟飘了进来。走廊里能看到一些烟雾，但还不算太浓。"
+    },
+    {
+      "id": "s01_door_hot_direct",
+      "label": "直接开门",
+      "line": "B-3",
+      "prompt": "你一把拉开门——\n一股浓烟猛地涌了进来！你的眼睛立刻被熏得流泪，喉咙一阵刺痛。\n门把手确实不算烫，但你没有任何防护就暴露在烟雾中。"
+    },
+    {
+      "id": "s01_evac_prep",
+      "label": "撤离准备",
+      "line": "C-1",
+      "prompt": "妻子已经醒了，孩子还在迷迷糊糊。猫躲在床底下。\n「我们要走了！快！」你喊道。\n你的手机在床头充电，钱包在玄关的桌上。\n你知道，接下来的每一个选择都可能决定生死。"
+    },
+    {
+      "id": "s01_assign_mask",
+      "label": "分配防烟面罩",
+      "line": "C-1.5",
+      "prompt": "你们冲到玄关边上——柜里有提前备好的家用防烟面罩（一盒三只）。撕开密封、扣紧头带、帮孩子戴好滤网，你和妻子手忙脚乱但总算赶在出门前戴齐。\n这不是穿越浓烟区的「万能证」，但能给你和家人多争取一点不被烟尘呛迷糊的时间。"
+    },
+    {
+      "id": "s01_evac_family",
+      "label": "猫怎么办",
+      "line": "C-2",
+      "prompt": "你抱起孩子，妻子跟在身边。猫从床底下探出头，又缩回去了。\n「猫怎么办？」妻子问。\n你们现在站在门口，准备出发。孩子带着哭腔喊了一声猫的名字。"
+    },
+    {
+      "id": "s01_hallway_judge",
+      "label": "走廊判断",
+      "line": "D-1",
+      "prompt": "你们来到走廊。这里的烟雾比刚才更浓了一些。\n走廊尽头的窗外有微弱的火光——是邻居家。\n你听到隔壁传来咳嗽声——是王奶奶的房间。她80岁了，一个人住。\n前方有两个方向：楼梯和电梯。电梯门开着，就停在这一层。\n你的时间储备正在飞快流逝……"
+    },
+    {
+      "id": "s01_stairs_vs_elevator",
+      "label": "楼梯 vs 电梯",
+      "line": "D-2",
+      "prompt": "你们来到楼道口。\n左边是楼梯间，防火门关着。\n右边是电梯，门还开着，里面空无一人。\n楼梯间有灯光，但能看到淡淡烟雾从门缝中渗出。"
+    },
+    {
+      "id": "s01_stairs_5f_new",
+      "label": "楼梯下行(5楼浓烟)",
+      "line": "E-1",
+      "prompt": "你们推开防火门走进楼梯间。下行到5楼时，情况急转直下。\n楼梯间的烟雾明显变浓了。下方传来的光线不是绿色的安全出口指示灯，而是一种跳动的橘红色光芒。\n你能听到噼啪燃烧的声音。4楼以下可能已经严重过火。\n妻子剧烈咳嗽起来。孩子也开始哭。\n没有面罩的人，很难活着穿过这片浓烟。"
+    },
+    {
+      "id": "s01_stairs_safe_pass",
+      "label": "水基开路",
+      "line": "E-1.5",
+      "prompt": "水系灭火剂在楼梯拐角撕开一道转瞬即逝的透明带，白色水雾簌簌打在台阶与扶手上。\n高温与烟尘被压住了一刹那——你听得到楼下仍有哔剥声。\n「快！药效撑不了多久！」你嘶哑地喊。\n能否趁这一口气把全家人带到一楼，取决于是否人人都有可靠的呼吸道防护（见题库：仅 smoke_mask_equipped 可续行「冲一楼」选项）。"
+    },
+    {
+      "id": "s01_stairs_3f_smoke",
+      "label": "强行下冲(3楼烟)",
+      "line": "E-3",
+      "prompt": "你决定硬冲下去。\n越往下烟越浓。到3楼时，浓烟已经弥漫了整个楼梯间。\n你什么都看不到了。家人呛得剧烈咳嗽。你的眼睛刺痛流泪。\n呼吸越来越困难…… 你的视野开始模糊。"
+    },
+    {
+      "id": "s01_shelter_room",
+      "label": "选择避难房间",
+      "line": "F-1",
+      "prompt": "你关上身后的房门，把烟雾隔在外面。\n屋里暂时安静下来，但能闻到从门缝渗进来的焦糊味。门外不远处仿佛传来火焰噼啪的声音。\n你现在需要决定：躲在哪间房里？\n客厅很大但窗户朝小区内侧；卧室有窗朝马路；卫生间没有窗户。"
+    },
+    {
+      "id": "s01_shelter_seal",
+      "label": "封堵与报警",
+      "line": "F-2",
+      "prompt": "你选择了卧室。\n妻子抱着孩子，你的手在颤抖，但你知道必须冷静。\n门外传来烟雾的焦糊味。时间紧迫。"
+    },
+    {
+      "id": "s01_shelter_call",
+      "label": "拨打119",
+      "line": "F-3",
+      "prompt": "你锁好门，用浴室里的毛巾浸湿后堵住门缝。\n孩子还在哭，但你强迫自己拿起手机。\n屏幕上显示信号满格。"
+    },
+    {
+      "id": "s01_shelter_wait",
+      "label": "等待救援",
+      "line": "F-4",
+      "prompt": "你做好了所有能做的准备。\n门缝被堵住，烟雾暂时没有渗入。\n你走到窗边，推开窗户——\n冷空气涌入。远处传来消防车的鸣笛声——也许是邻居已经报了警。\n你打开手机闪光灯，对着窗外挥舞。\n孩子紧紧抱着你的腿。"
+    },
+    {
+      "id": "s01_shelter_rescue",
+      "label": "消防员到来",
+      "line": "F-5",
+      "prompt": "窗外传来消防车的警笛声——越来越近！\n「在这里！我们在这里！」你挥舞着衣服大喊。\n你听到楼道里有沉重的脚步声和电台呼叫声。\n有人在大声问：「有人吗？消防队搜救！」"
+    },
+    {
+      "id": "s01_ground_floor",
+      "label": "抵达安全点(一楼)",
+      "line": "G-1",
+      "prompt": "你成功抵达一楼，带着你救出的人冲出单元门。\n冰冷的空气猛地涌入肺部，你剧烈地咳嗽起来，双腿一软，差点跪倒在地。\n抬头看，7楼的窗户正往外冒着滚滚浓烟，被火光映得通红。\n消防车的警笛声由远及近。\n你快速清点人数。但你发现，王奶奶没有在你们中间。你只来得及敲了敲她的门，并没有进去找她。\n「我……我听到王奶奶在屋里咳嗽……」一个惊魂未定的邻居对你说。\n你的时间：剩余时间 | 你的体力：剩余体力"
+    },
+    {
+      "id": "s01_grannie_rescue",
+      "label": "折返救奶奶",
+      "line": "G-2",
+      "prompt": "你义无反顾地又冲进了浓烟滚滚的单元门。楼道里的烟比刚才更浓、更烫。\n你在王奶奶家门口发现了因吸入浓烟而瘫坐在地的她。\n她意识已经模糊，你必须把她搀扶出去。这会严重拖慢你的速度。\n你的肺像在烧，双腿像灌了铅。生命的倒计时正压垮你。"
+    },
+    {
+      "id": "s01_hero_rescue",
+      "label": "英雄独行",
+      "line": "G-3",
+      "prompt": "你戴着面罩，独自穿越浓烟。在楼下，你成功找到了因惊恐而无法行动的王奶奶。\n但你没有多余的装备和时间把她带出去了。\n你用身体护住她，在楼梯间角落等待消防员，用最后的时间呼叫救援。"
+    },
+    {
+      "id": "s01_ending_perfect",
+      "label": "完美结局",
+      "line": "G-4",
+      "type": "ending",
+      "prompt": "你和王奶奶一起跌跌撞撞地冲出单元门，瘫倒在冰冷的地面上。\n消防员立刻围了上来，给你戴上了氧气面罩。\n你看着身边安全的老婆、孩子，还有那只从包里探出头惊魂未定的猫。\n还有，那个被你从鬼门关拉回来的王奶奶。\n你做到了。\n——生存是你的胜利。但你救下了所有人。这是奇迹，只属于智勇双全、准备万全的人。\n→ 触发全复盘"
+    },
+    {
+      "id": "s01_ending_safe_good",
+      "label": "家庭脱出结局",
+      "line": "G-5",
+      "type": "ending",
+      "prompt": "你安全了。家人也都在身边。\n消防员很快把王奶奶也救了出来。她就医后无大碍。\n你看着冒着浓烟的家，心里五味杂陈。你尽全力了，但也许，还可以准备得更充分一些……\n→ 触发复盘"
+    },
+    {
+      "id": "s01_ending_alone",
+      "label": "孤独幸存者结局",
+      "line": "G-6",
+      "type": "ending",
+      "prompt": "你安全了。\n但你独自一人站在楼下的寒风中。\n你的选择，让你活了下来。但也让你永远失去了一些东西。\n游戏可以重来，但生命中的选择往往只有一次。\n→ 触发复盘"
+    },
+    {
+      "id": "s01_ending_hero_martyr",
+      "label": "英雄陨落结局",
+      "line": "G-7",
+      "type": "ending",
+      "prompt": "你被消防员从楼梯间抬出。\n你用身体护住的王奶奶，因为你的保护而幸存。\n你在救护车上慢慢闭上了眼睛，耳边是妻子和孩子撕心裂肺的哭声。\n你用生命践行了英雄的誓言，但英雄的代价，往往是让所爱之人承受无尽的悲伤。\n真正的安全，属于那些把自救放在第一位，不给他人添麻烦的人。——这才是所有消防员真正希望的。\n→ 触发特殊复盘"
+    },
+    {
+      "id": "s01_ending_rescued",
+      "label": "室内配合搜救获救",
+      "line": "F-5→",
+      "type": "ending",
+      "prompt": "你听从指挥，在原地清晰回应搜救人员，很快被护送至安全区域。（文案可接消防员复盘与知识点回顾；与设计稿中 s01_ending_rescued 选项1 衔接。）"
+    },
+    {
+      "id": "s01_ending_rescued_conflict",
+      "label": "擅自冲出获救",
+      "line": "F-5→",
+      "type": "ending",
+      "prompt": "你在慌乱中自行开门冲入楼道，与搜救线交错，险象环生。（可与「配合 VS 擅自行动」知识点挂钩；具体落笔你可在此节点微调。）"
+    },
+    {
+      "id": "s01_elevator_death",
+      "label": "电梯死亡",
+      "type": "death",
+      "prompt": "电梯门在你身后缓缓关闭。\n你按下了「1」键。电梯开始下行。\n到4楼时，电梯突然一震——停了。\n灯灭了。\n浓烟从电梯门的缝隙中涌入。\n你疯狂地按开门键——没有反应。\n火警联动切断了电梯电源。你被困在电梯里。\n浓烟越来越重……\n——火灾中永远、永远不要坐电梯。电梯井就是一根巨型烟囱。\n→ 过渡到浓烟窒息死亡"
+    },
+    {
+      "id": "s01_death_smoke",
+      "label": "浓烟窒息",
+      "type": "death",
+      "prompt": "浓烟夺走了你的意识。\n你倒下了。\n大火被扑灭后，消防员在建筑内找到了你。\n一切都太晚了。\n——如果当初做了不同的选择……\n→ 触发复盘（含知识点回顾）"
+    },
+    {
+      "id": "s01_death_injury",
+      "label": "重伤致死",
+      "type": "death",
+      "prompt": "重伤导致你没能站起来。\n人群散去后，你躺在楼梯间的地上。\n你能感觉到消防员找到了你，被抬上担架……\n但一切都太模糊了。\n——楼梯间不是竞技场，有序才能让所有人安全。"
+    },
+    {
+      "id": "s01_jump_death",
+      "label": "坠楼",
+      "type": "death",
+      "prompt": "你爬上了窗台。\n冷风猛烈地吹着你的脸。\n楼下传来消防员的喊声：「不要跳！不要跳！我们马上到了！」\n但恐惧已经吞噬了你。\n你跳了下去。\n——4楼以上跳楼死亡率 > 90%。消防员就在楼下，你却选择了放弃。"
+    },
+    {
+      "id": "s01_shelter_bathroom_death",
+      "label": "卫生间避难死亡",
+      "type": "death",
+      "prompt": "你躲进了卫生间。门与隔板挡不住高温与有毒烟气；排风与空间让你错过最宝贵的呼救窗口。\n意识逐渐模糊……\n——卫生间通常无窗或无法呼救，并非理想避难间。（与 F-1 知识点一致，可按需要加长演出。）"
+    },
+    {
+      "id": "s01_shelter_smoke_in",
+      "label": "未堵缝窒息",
+      "type": "death",
+      "prompt": "你只关上了门，却没有堵住门缝。\n浓烟像细蛇一样渗进房间，咳嗽越来越剧烈，视线迅速模糊……\n——关门不堵缝，短时间内地狱就会摸上门来。"
+    },
+    {
+      "id": "s01_smoke_collapse",
+      "label": "屏息冲烟昏迷",
+      "type": "death",
+      "prompt": "你拼尽全力屏住呼吸向楼下冲，但浓烟与缺氧瞬间压垮了身体。\n你向前栽倒，耳边只剩下家人的哭喊……\n——成人屏气无法穿越长距离浓烟区；止损折返才是正解。"
+    }
+  ],
+  "edges": [
+    { "from": "shop", "to": "s01_start" },
+    { "from": "s01_start", "to": "s01_alarm" },
+    { "from": "s01_alarm", "to": "s01_first_reaction" },
+    { "from": "s01_first_reaction", "to": "s01_judge_door" },
+    { "from": "s01_judge_door", "to": "s01_door_hot" },
+    { "from": "s01_judge_door", "to": "s01_door_hot_direct" },
+    { "from": "s01_door_hot", "to": "s01_evac_prep" },
+    { "from": "s01_door_hot", "to": "s01_shelter_room" },
+    { "from": "s01_door_hot_direct", "to": "s01_evac_prep" },
+    { "from": "s01_door_hot_direct", "to": "s01_hallway_judge" },
+    { "from": "s01_evac_prep", "to": "s01_assign_mask", "note": "仅当开局库存含 smoke_hood（equipment.ts）" },
+    { "from": "s01_evac_prep", "to": "s01_evac_family", "note": "无 smoke_hood 时 C-1 结束直接进入猫线" },
+    { "from": "s01_assign_mask", "to": "s01_evac_family" },
+    { "from": "s01_evac_family", "to": "s01_hallway_judge" },
+    { "from": "s01_hallway_judge", "to": "s01_stairs_vs_elevator" },
+    { "from": "s01_hallway_judge", "to": "s01_elevator_death" },
+    { "from": "s01_stairs_vs_elevator", "to": "s01_stairs_5f_new" },
+    { "from": "s01_stairs_vs_elevator", "to": "s01_stairs_safe_pass", "note": "仅 inventory water_based_ext；使用该选项消耗水基灭火器" },
+    { "from": "s01_stairs_vs_elevator", "to": "s01_elevator_death", "note": "选项5 电梯" },
+    { "from": "s01_stairs_5f_new", "to": "s01_shelter_room" },
+    { "from": "s01_stairs_5f_new", "to": "s01_hero_rescue" },
+    { "from": "s01_stairs_5f_new", "to": "s01_ground_floor" },
+    { "from": "s01_stairs_5f_new", "to": "s01_stairs_3f_smoke" },
+    { "from": "s01_stairs_safe_pass", "to": "s01_ground_floor", "note": "仅 smoke_mask_equipped（C-1.5 / 一家三口面罩齐备）" },
+    { "from": "s01_stairs_safe_pass", "to": "s01_stairs_5f_new", "note": "未齐全员呼吸防护时的安全回撤；运行时目标节点：s01_stairs_5f" },
+    { "from": "s01_stairs_3f_smoke", "to": "s01_shelter_room" },
+    { "from": "s01_stairs_3f_smoke", "to": "s01_smoke_collapse" },
+    { "from": "s01_shelter_room", "to": "s01_shelter_seal" },
+    { "from": "s01_shelter_room", "to": "s01_shelter_bathroom_death" },
+    { "from": "s01_shelter_seal", "to": "s01_shelter_call" },
+    { "from": "s01_shelter_seal", "to": "s01_shelter_wait" },
+    { "from": "s01_shelter_seal", "to": "s01_shelter_smoke_in" },
+    { "from": "s01_shelter_call", "to": "s01_shelter_wait" },
+    { "from": "s01_shelter_wait", "to": "s01_shelter_rescue" },
+    { "from": "s01_shelter_wait", "to": "s01_jump_death" },
+    { "from": "s01_shelter_rescue", "to": "s01_ending_rescued" },
+    { "from": "s01_shelter_rescue", "to": "s01_ending_rescued_conflict" },
+    { "from": "s01_ground_floor", "to": "s01_grannie_rescue" },
+    { "from": "s01_ground_floor", "to": "s01_ending_safe_good" },
+    { "from": "s01_ground_floor", "to": "s01_ending_alone" },
+    { "from": "s01_grannie_rescue", "to": "s01_ending_perfect" },
+    { "from": "s01_grannie_rescue", "to": "s01_ending_safe_good" },
+    { "from": "s01_hero_rescue", "to": "s01_ending_hero_martyr" }
+  ]
+}
